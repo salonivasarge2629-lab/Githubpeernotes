@@ -1,0 +1,3 @@
+nav { display: flex; justify-content: space-around; padding: 10px; background: #f0f0f0; }
+   form { max-width: 500px; margin: 20px auto; }
+   /* Add more for responsiveness */

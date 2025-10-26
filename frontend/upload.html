@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+  <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <title>Upload - Peer Notes</title>
+      <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+      <form id="uploadForm">
+        <input type="text" id="title" placeholder="Note Title" required />
+        <select id="subject">
+          <option>Python</option><option>Engineering Mathematics</option><option>Engineering Graphics</option><option>HTML/CSS</option><option>AIML</option><option>Communication Skills</option>
+        </select>
+        <textarea id="content" placeholder="Note Content or Upload File"></textarea>
+        <input type="file" id="file" accept=".pdf,.txt" />
+        <button type="submit">Upload</button>
+      </form>
+      <script src="script.js"></script>
+    </body>
+  </html>
+    

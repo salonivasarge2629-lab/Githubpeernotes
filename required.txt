@@ -1,0 +1,17 @@
+Peer-notes/
+├── frontend/
+│   ├── index.html  (create this file)
+│   └── pdfs/       (create this folder and add your PDF files, e.g., python_notes.pdf)
+├── backend/
+│   ├── server.js   (create this file)
+│   ├── models/     (create this folder)
+│   │   ├── User.js (create this file)
+│   │   └── Note.js (create this file)
+│   ├── routes/     (create this folder)
+│   │   ├── auth.js (create this file)
+│   │   └── notes.js (create this file)
+│   ├── ml/         (create this folder)
+│   │   ├── summarize.py (create this file)
+│   │   └── generate_quiz.py (create this file)
+│   └── package.json (create this file)
+├── ml_model/       (create this folder and add Colab exports: summarizer_model/ and generate_quiz.py)

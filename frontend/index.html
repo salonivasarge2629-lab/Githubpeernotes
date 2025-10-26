@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peer Notes - Share & Learn Together</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #fff;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 10%;
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav h2 {
+      background: linear-gradient(90deg, #ff4fd8, #5cc6ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #007bff;
+    }
+
+    .auth-buttons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .btn {
+      padding: 10px 24px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: #007bff;
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #0056b3;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #007bff;
+      border: 2px solid #007bff;
+    }
+
+    .btn-secondary:hover {
+      background: #007bff;
+      color: #fff;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 60px 10%;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 1 1 400px;
+    }
+
+    .hero-text h1 {
+      font-size: 2.8rem;
+      background: linear-gradient(90deg, #ff4fd8, #5cc6ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+
+    .hero-text p {
+      margin: 20px 0;
+      color: #666;
+      font-size: 1rem;
+      max-width: 480px;
+    }
+
+    .hero-img {
+      flex: 1 1 400px;
+      text-align: right;
+    }
+
+    .hero-img img {
+      width: 90%;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Subjects Section */
+    .subjects {
+      padding: 60px 10%;
+      background: #f9fafc;
+    }
+
+    .subjects h2 {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 40px;
+      color: #333;
+    }
+
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 25px;
+    }
+
+    .subject-card {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .subject-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .subject-card h3 {
+      color: #007bff;
+      margin-bottom: 10px;
+    }
+
+    .subject-card p {
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    /* Features Section */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      padding: 60px 10%;
+    }
+
+    .feature {
+      background: #f9fafc;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .feature:hover {
+      transform: translateY(-5px);
+    }
+
+    .feature img {
+      width: 50px;
+      margin-bottom: 15px;
+    }
+
+    .feature h3 {
+      margin-bottom: 10px;
+      color: #333;
+      font-size: 1.2rem;
+    }
+
+    .feature p {
+      color: #777;
+      font-size: 0.95rem;
+    }
+
+    /* Notes Dashboard */
+    .dashboard {
+      padding: 60px 10%;
+      display: none;
+    }
+
+    .dashboard.active {
+      display: block;
+    }
+
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .search-bar {
+      flex: 1;
+      max-width: 500px;
+      margin-right: 20px;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 12px 20px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .note-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      transition: 0.3s;
+    }
+
+    .note-card:hover {
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .note-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 15px;
+    }
+
+    .note-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .bookmark-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #ccc;
+    }
+
+    .bookmark-btn.active {
+      color: #ff4fd8;
+    }
+
+    .note-subject {
+      display: inline-block;
+      background: #007bff;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+
+    .note-description {
+      color: #666;
+      font-size: 0.95rem;
+      margin-bottom: 15px;
+    }
+
+    .note-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 15px;
+      border-top: 1px solid #e0e0e0;
+    }
+
+    .note-author {
+      font-size: 0.9rem;
+      color: #888;
+    }
+
+    .note-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .action-btn {
+      padding: 6px 12px;
+      background: #f0f0f0;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: 0.3s;
+    }
+
+    .action-btn:hover {
+      background: #007bff;
+      color: white;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .modal-header h2 {
+      color: #333;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #666;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    /* Footer */
+    footer {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 30px 10%;
+      margin-top: 60px;
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+      }
+      
+      .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+      
+      .hero-img {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      
+      .hero-text h1 {
+        font-size: 2.2rem;
+      }
+
+      .dashboard-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .search-bar {
+        margin-right: 0;
+        margin-bottom: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <h2>Peer Notes</h2>
+    <ul id="navMenu">
+      <li><a href="#home" onclick="showSection('home')">Home</a></li>
+      <li><a href="#subjects" onclick="showSection('subjects')">Subjects</a></li>
+      <li><a href="#dashboard" onclick="showSection('dashboard')">Notes</a></li>
+      <li><a href="#features" onclick="showSection('features')">Features</a></li>
+    </ul>
+    <div class="auth-buttons">
+      <button class="btn btn-secondary" onclick="openModal('login')">Login</button>
+      <button class="btn btn-primary" onclick="openModal('upload')">Upload Note</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <h1>Peer Notes</h1>
+      <p>
+        Share notes with peers. Peer Notes is a web application for students to share
+        school notes and get access to thousands of notes created by fellow students.
+      </p>
+      <button class="btn btn-primary" onclick="showSection('dashboard')">Get Started</button>
+    </div>
+
+    <div class="hero-img">
+      <img
+        src="https://images.unsplash.com/photo-1519389950473-47ba0277781c"
+        alt="Person studying"
+      />
+    </div>
+  </section>
+
+  <!-- Subjects Section -->
+  <section class="subjects" id="subjects">
+    <h2>Browse by Subject</h2>
+    <div class="subject-grid">
+      <div class="subject-card" onclick="filterBySubject('Python')">
+        <h3>🐍 Python</h3>
+        <p>Programming fundamentals & applications</p>
+      </div>
+      <div class="subject-card" onclick="filterBySubject('Engineering Mathematics')">
+        <h3>📊  Engineering Mathematics</h3>      <p>Calculus, algebra & more</p>
+      </div>
+      <div class="subject-card" onclick="filterBySubject('Engineering Graphics')">
+        <h3>>📐 Engineering Graphics</h3>
+        <p>Technical drawings & CAD</p>
+      </div>
+      <div class="subject-card" onclick="filterBySubject('HTML/CSS')">
+        <h3>🌐 HTML/CSS</h3>
+        <p>Web development basics</p>
+      </div>
+      <div class="subject-card" onclick="filterBySubject('AIML')">
+        <h3>֎🇦🇮 AI/ML</h3>
+        <p>Artificial Intelligence & Machine Learning</p>
+      </div>
+      <div class="subject-card" onclick="filterBySubject('Communication Skills')">
+        <h3>🗣 Communication Skills</h3>
+        <p>Professional communication</p>
+      </div>
+      <div class="subject-card" onclick="filterBySubject('Information Technology')">
+        <h3>🔧 Information Technology</h3>
+        <p>Information Technology</p>
+      </div>
+       <div class="subject-card" onclick="filterBySubject('Discrete Mathematics')">
+        <h3>|x| Discrete Mathematics</h3>
+        <p>Discrete Mathematics</p>
+      </div>
+       <div class="subject-card" onclick="filterBySubject('Data Structures and Algorithms')">
+        <h3>📋 Data Structures and Algorithms</h3>
+        <p>Data Structures and Algorithms</p>
+      </div>
+      <div class="subject-card" onclick="filterBySubject('Java')">
+        <h3>♨️ Java</h3>
+        <p>Java</p>
+      </div>
+        <div class="subject-card" onclick="filterBySubject('German')">
+        <h3>👨‍🏫 German</h3>
+        <p>German</p>
+      </div>
+       <div class="subject-card" onclick="filterBySubject('UI/UX Design')">
+        <h3>🎨 UI/UX Design </h3>
+        <p>UI/UX Design</p>
+      </div>
+      <div class="subject-card" onclick="filterBySubject(' Machine Design')">
+        <h3> </h3>
+        <p>🧑🏻‍🔧 Machine Design</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <div class="feature">
+      <img src="https://cdn-icons-png.flaticon.com/512/1077/1077012.png" alt="Icon" />
+      <h3>Share Your Textbook Notes</h3>
+      <p>
+        Easily upload and share your class notes with other students. Help
+        your peers understand tough topics.
+      </p>
+    </div>
+
+    <div class="feature">
+      <img src="https://cdn-icons-png.flaticon.com/512/1077/1077012.png" alt="Icon" />
+      <h3>Get Personalized Feed</h3>
+      <p>
+        Get study notes that match your classes and learning style. Your
+        personalized feed helps you find exactly what you need.
+      </p>
+    </div>
+
+    <div class="feature">
+      <img src="https://cdn-icons-png.flaticon.com/512/1077/1077012.png" alt="Icon" />
+      <h3>AI-Powered Quiz</h3>
+      <p>
+        Challenge yourself with auto-generated quizzes using machine learning.
+        Review what you've studied and test your knowledge!
+      </p>
+    </div>
+
+    <div class="feature">
+      <img src="https://cdn-icons-png.flaticon.com/512/1077/1077012.png" alt="Icon" />
+      <h3>Text Summarization</h3>
+      <p>
+        AI-powered summaries from lengthy notes using Google Colab ML models.
+        Save time and focus on key points.
+      </p>
+    </div>
+
+    <div class="feature">
+      <img src="https://cdn-icons-png.flaticon.com/512/1077/1077012.png" alt="Icon" />
+      <h3>Fast Search</h3>
+      <p>
+        Find the notes you need in seconds with our powerful search tool.
+        Instantly access study materials from any subject.
+      </p>
+    </div>
+
+    <div class="feature">
+      <img src="https://cdn-icons-png.flaticon.com/512/1077/1077012.png" alt="Icon" />
+      <h3>Bookmark Notes</h3>
+      <p>
+        Found something useful? Bookmark it! Keep all your important notes in
+        one place for quick study sessions.
+      </p>
+    </div>
+  </section>
+
+  <!-- Notes Dashboard -->
+  <section class="dashboard" id="dashboard">
+    <div class="dashboard-header">
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search notes..." onkeyup="searchNotes()" />
+      </div>
+      <button class="btn btn-primary" onclick="openModal('upload')">+ Upload Note</button>
+    </div>
+
+    <div class="notes-grid" id="notesGrid">
+      <!-- Notes will be dynamically loaded here -->
+    </div>
+  </section>
+
+  <!-- Login Modal -->
+  <div class="modal" id="loginModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Login</h2>
+        <button class="close-btn" onclick="closeModal('login')">&times;</button>
+      </div>
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" required placeholder="your@email.com" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Upload Modal -->
+  <div class="modal" id="uploadModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Upload Note</h2>
+        <button class="close-btn" onclick="closeModal('upload')">&times;</button>
+      </div>
+      <form onsubmit="handleUpload(event)">
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" id="noteTitle" required placeholder="Note title" />
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <select id="noteSubject" required>
+            <option value="">Select Subject</option>
+            <option value="Python">Python</option>
+            <option value="Engineering Mathematics">Engineering Mathematics</option>
+            <option value="Engineering Graphics">Engineering Graphics</option>
+            <option value="HTML/CSS">HTML/CSS</option>
+            <option value="AIML">AI/ML</option>
+            <option value="Communication Skills">Communication Skills</option>
+            <option value="Information Technology">Information Technology</option>
+            <option value="Discrete Mathematics">Discrete Mathematics</option>
+            <option value="Data Structures and Algorithms">Data Structures and Algorithms</option>
+            <option value="UI/UX Design">UI/UX Design</option>
+            <option value="Machine Design">Machine Design</option>
+            <option value="Java">Java</option>
+            <option value="German">German</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="noteDescription" required placeholder="Brief description..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Content</label>
+          <textarea id="noteContent" required placeholder="Your notes content..." style="min-height: 200px;"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Upload File (Optional)</label>
+          <input type="file" id="noteFile" accept=".pdf,.doc,.docx,.txt" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Upload Note</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Note View Modal -->
+  <div class="modal" id="viewModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="viewTitle">Note Title</h2>
+        <button class="close-btn" onclick="closeModal('view')">&times;</button>
+      </div>
+      <div id="viewContent"></div>
+      <div style="margin-top: 20px; display: flex; gap: 10px;">
+        <button class="btn btn-primary" onclick="summarizeNote()">🤖🧠🇦🇮 Summarize with AI</button>
+        <button class="btn btn-secondary" onclick="generateQuiz()">💡🧠❓ Generate Quiz</button>
+      </div>
+      <div id="aiResult" style="margin-top: 20px; padding: 15px; background: #f9fafc; border-radius: 8px; display: none;"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Peer Notes. Empowering students through shared knowledge.</p>
+  </footer>
+
+  <script>
+    // Sample data
+    let notes = [
+      {
+        id: 1,
+        title: "Python Basics - Variables and Data Types",
+        subject: "Python",
+        description: "Comprehensive notes on Python fundamentals including variables, data types, and basic operations.",
+        content: "Python is an interpreted, object-oriented, high-level programming language with dynamic semantics. Its high-level built in data structures, combined with dynamic typing and dynamic binding, make it very attractive for Rapid Application Development, as well as for use as a scripting or glue language to connect existing components together. Python's simple, easy to learn syntax emphasizes readability and therefore reduces the cost of program maintenance. Python supports modules and packages, which encourages program modularity and code reuse. The Python interpreter and the extensive standard library are available in source or binary form without charge for all major platforms, and can be freely distributed.",
+        author: "John Doe",
+        bookmarked: false
+      },
+      {
+        id: 2,
+        title: "Calculus - Differentiation Rules",
+        subject: "Engineering Mathematics",
+        description: "Complete guide to differentiation including power rule, product rule, and chain rule with examples.",
+        content: "Engineering Mathematics is a branch of applied mathematics, concerning mathematical methods and techniques that are typically used in engineering and industry. Along with fields like engineering physics and engineering geology, both of which may belong in the wider category engineering science, engineering mathematics is an interdisciplinary subject motivated by engineers' needs both for practical, theoretical and other considerations outside their specialization, and to deal with constraints to be effective in their work.",
+        author: "Jane Smith",
+        bookmarked: false
+      },
+      {
+        id: 3,
+        title: "HTML5 Semantic Elements",
+        subject: "HTML/CSS",
+        description: "Understanding HTML5 semantic tags like header, nav, article, section, and footer.",
+        content: "HTML semantic elements are tags that clearly describe the meaning and purpose of the content they enclose, both to the browser and to developers. Unlike non-semantic elements like <div> or <span>, which provide no information about their content, semantic elements such as <header>, <footer>, <article>, <section>, and <nav> convey structural and contextual meaning. This improves accessibility for assistive technologies, enhances search engine optimization (SEO), and makes code more readable and maintainable. ",
+        author: "Alex Johnson",
+        bookmarked: false
+      },
+      {
+        id: 4,
+        title: "Machine Learning Algorithms Overview",
+        subject: "AIML",
+        description: "Introduction to supervised and unsupervised learning algorithms with real-world applications.",
+        content: "Machine learning algorithms are sets of instructions that allow a computer to learn from data without being explicitly programmed. They are the methods an AI uses to identify patterns, make predictions, and perform tasks, such as classifying data or forecasting outcomes. ",
+        author: "Sarah Williams",
+        bookmarked: false
+      }
+    ];
+
+    let currentNote = null;
+
+    // Initialize
+    function init() {
+      loadNotes();
+    }
+
+    // Load notes
+    function loadNotes(filter = '') {
+      const grid = document.getElementById('notesGrid');
+      const filteredNotes = filter ? notes.filter(n => n.subject === filter) : notes;
+      
+      grid.innerHTML = filteredNotes.map(note => `
+        <div class="note-card">
+          <div class="note-header">
+            <div class="note-title">${note.title}</div>
+            <button class="bookmark-btn ${note.bookmarked ? 'active' : ''}" onclick="toggleBookmark(${note.id})">
+              ${note.bookmarked ? '★' : '☆'}
+            </button>
+          </div>
+          <span class="note-subject">${note.subject}</span>
+          <p class="note-description">${note.description}</p>
+          <div class="note-footer">
+            <span class="note-author">By ${note.author}</span>
+            <div class="note-actions">
+              <button class="action-btn" onclick="viewNote(${note.id})">View</button>
+              <button class="action-btn" onclick="downloadNote(${note.id})">Download</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+// Existing chatbot variables...
+
+// Send message and get response from API
+sendBtn.onclick = async () => {
+  const text = chatInput.value.trim();
+  if (text !== '') {
+    // Add user message
+    const userMsg = document.createElement('div');
+    userMsg.className = 'user';
+    userMsg.textContent = '👤 You: ' + text;
+    messages.appendChild(userMsg);
+    chatInput.value = '';
+    messages.scrollTop = messages.scrollHeight;
+
+    // Show typing indicator
+    const typingMsg = document.createElement('div');
+    typingMsg.className = 'bot';
+    typingMsg.textContent = '🤖 Bot is typing...';
+    messages.appendChild(typingMsg);
+
+    try {
+      // Call backend API
+      const response = await fetch('http://localhost:5000/chatbot', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text })
+      });
+      const data = await response.json();
+
+      // Remove typing indicator and add reply
+      messages.removeChild(typingMsg);
+      const botMsg = document.createElement('div');
+      botMsg.className = 'bot';
+      botMsg.textContent = '🤖 Bot: ' + data.reply;
+      messages.appendChild(botMsg);
+      messages.scrollTop = messages.scrollHeight;
+    } catch (error) {
+      messages.removeChild(typingMsg);
+      const errorMsg = document.createElement('div');
+      errorMsg.className = 'bot';
+      errorMsg.textContent = '🤖 Bot: Sorry, I couldn\'t connect. Try again.';
+      messages.appendChild(errorMsg);
+    }
+  }
+};
+
+// Existing code...
+    // Toggle bookmark
+    function toggleBookmark(id) {
+      const note = notes.find(n => n.id === id);
+      if (note) {
+        note.bookmarked = !note.bookmarked;
+        loadNotes();
+      }
+    }
+
+    // View note
+    function viewNote(id) {
+      currentNote = notes.find(n => n.id === id);
+      if (currentNote) {
+        document.getElementById('viewTitle').textContent = currentNote.title;
+        document.getElementById('viewContent').innerHTML = `
+          <p><strong>Subject:</strong> ${currentNote.subject}</p>
+          <p><strong>Author:</strong> ${currentNote.author}</p>
+          <hr style="margin: 15px 0;">
+          <p style="white-space: pre-wrap;">${currentNote.content}</p>
+        `;
+        document.getElementById('aiResult').style.display = 'none';
+        openModal('view');
+      }
+    }
+
+    // Download note
+    function downloadNote(id) {
+      const note = notes.find(n => n.id === id);
+      if (note) {
+        const content = `${note.title}\n\nSubject: ${note.subject}\nAuthor: ${note.author}\n\n${note.content}`;
+        const blob = new Blob([content], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${note.title}.txt`;
+        a.click();
+      }
+    }
+
+    // Search notes
+    function searchNotes() {
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      const grid = document.getElementById('notesGrid');
+      const filtered = notes.filter(n => 
+        n.title.toLowerCase().includes(search) ||
+        n.subject.toLowerCase().includes(search) ||
+        n.description.toLowerCase().includes(search)
+      );
+      
+      grid.innerHTML = filtered.map(note => `
+        <div class="note-card">
+          <div class="note-header">
+            <div class="note-title">${note.title}</div>
+            <button class="bookmark-btn ${note.bookmarked ? 'active' : ''}" onclick="toggleBookmark(${note.id})">
+              ${note.bookmarked ? '★' : '☆'}
+            </button>
+          </div>
+          <span class="note-subject">${note.subject}</span>
+          <p class="note-description">${note.description}</p>
+          <div class="note-footer">
+            <span class="note-author">By ${note.author}</span>
+            <div class="note-actions">
+              <button class="action-btn" onclick="viewNote(${note.id})">View</button>
+              <button class="action-btn" onclick="downloadNote(${note.id})">Download</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Filter by subject
+    function filterBySubject(subject) {
+      showSection('dashboard');
+      loadNotes(subject);
+    }
+
+    // Show section
+    function showSection(section) {
+      document.getElementById('home').style.display = section === 'home' ? 'flex' : 'none';
+      document.getElementById('subjects').style.display = section === 'subjects' ? 'block' : 'none';
+      document.getElementById('features').style.display = section === 'features' ? 'grid' : 'none';
+      document.getElementById('dashboard').classList.toggle('active', section === 'dashboard');
+    }
+
+    // Modal functions
+    function openModal(type) {
+      document.getElementById(`${type}Modal`).classList.add('active');
+    }
+
+    function closeModal(type) {
+      document.getElementById(`${type}Modal`).classList.remove('active');
+    }
+
+    // Handle login
+    function handleLogin(e) {
+      e.preventDefault();
+      alert('Login functionality will be connected to backend!');
+      closeModal('login');
+    }
+
+    // Handle upload
+    function handleUpload(e) {
+      e.preventDefault();
+      const newNote = {
+        id: notes.length + 1,
+        title: document.getElementById('noteTitle').value,
+        subject: document.getElementById('noteSubject').value,
+        description: document.getElementById('noteDescription').value,
+        content: document.getElementById('noteContent').value,
+        author: "Current User",
+        bookmarked: false
+      };
+      notes.unshift(newNote);
+      loadNotes();
+      closeModal('upload');
+      e.target.reset();
+      alert('Note uploaded successfully!');
+    }
+
+    // AI Functions (will connect to backend ML API)
+    function summarizeNote() {
+      const result = document.getElementById('aiResult');
+      result.style.display = 'block';
+      result.innerHTML = '<p><strong>🤖 AI Summary (Demo):</strong></p><p>This note covers the fundamental concepts with practical examples. Key points include main definitions, important formulas, and real-world applications. Perfect for quick revision!</p>';
+      alert('In production, this will call your Google Colab ML model via backend API!');
+    }
+
+    function generateQuiz() {
+      const result = document.getElementById('aiResult');
+      result.style.display = 'block';
+      result.innerHTML = `
+        <p><strong>🎯 AI-Generated Quiz (Demo):</strong></p>
+        <p><strong>Q1:</strong> What is the main topic covered?</p>
+        <p><strong>Q2:</strong> List three key concepts mentioned.</p>
+        <p><strong>Q3:</strong> How would you apply this in practice?</p>
+      `;
+      alert('In production, this will generate quizzes using your ML model!');
+    }
+
+    // Initialize on load
+    init();
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peer Notes - Share & Learn Together</title>
+  <style>
+    /* Existing styles from your code... */
+    /* Add these new styles for the chatbox */
+    .chatbox {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 300px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      display: none; /* Hidden by default */
+      flex-direction: column;
+      z-index: 1000;
+    }
+    .chatbox.active {
+      display: flex;
+    }
+    .chatbox h3 {
+      background: linear-gradient(90deg, #ff4fd8, #5cc6ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+      padding: 10px;
+      margin: 0;
+      font-size: 1.2rem;
+    }
+    .messages {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+      max-height: 200px;
+      background: #f9fafc;
+      border-radius: 0 0 12px 12px;
+    }
+    .messages div {
+      margin-bottom: 10px;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .messages .user {
+      background: #007bff;
+      color: white;
+      text-align: right;
+    }
+    .messages .bot {
+      background: #e0e0e0;
+      color: #333;
+    }
+    .input-area {
+      display: flex;
+      padding: 10px;
+      border-top: 1px solid #e0e0e0;
+    }
+    .input-area input {
+      flex: 1;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    .input-area button {
+      margin-left: 10px;
+      padding: 8px 12px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .input-area button:hover {
+      background: #0056b3;
+    }
+    .chat-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      z-index: 1001;
+    }
+    .chat-toggle:hover {
+      background: #0056b3;
+    }
+    /* End of new styles */
+  </style>
+</head>
+<body>
+  <!-- Existing Navigation, Hero, Subjects, Features, Dashboard, Modals, Footer... -->
+
+  <!-- Add Chat Toggle Button (visible on all pages) -->
+  <button class="chat-toggle" id="chatToggle">💬</button>
+
+  <!-- Chatbox (added inside dashboard for context) -->
+  <div class="chatbox" id="chatbox">
+    <h3>💬 Peer Notes Chatbot</h3>
+    <div class="messages" id="messages">
+      <div class="bot">🤖 Hi! I'm your Peer Notes assistant. Ask me about subjects, features, or notes!</div>
+    </div>
+    <div class="input-area">
+      <input type="text" id="chatInput" placeholder="Type a message...">
+      <button id="sendBtn">Send</button>
+    </div>
+  </div>
+
+  <!-- Existing Footer -->
+
+  <script>
+    // Existing JS from your code...
+
+    // Add these new JS variables and functions for the chatbot
+    const chatToggle = document.getElementById('chatToggle');
+    const chatbox = document.getElementById('chatbox');
+    const sendBtn = document.getElementById('sendBtn');
+    const chatInput = document.getElementById('chatInput');
+    const messages = document.getElementById('messages');
+
+    // Predefined responses (offline, keyword-based)
+    const responses = {
+      python: "🐍 Python notes cover basics like variables, loops, and functions. Check out our Python section for shared notes!",
+      "engineering mathematics": "📐 Engineering Math includes calculus and algebra. Browse our notes for differentiation and integration tips!",
+      "engineering graphics": "📊 Engineering Graphics focuses on technical drawings. Find CAD examples in our notes!",
+      "html/css": "🌐 HTML/CSS is for web basics. Upload or view notes on semantic elements and styling!",
+      aiml: "🤖 AI/ML covers algorithms and applications. Explore supervised/unsupervised learning notes!",
+      "communication skills": "💬 Communication Skills notes help with professional talks. Great for presentations!",
+      quiz: "🎯 Try our AI-powered quizzes! Generate one from any note to test your knowledge.",
+      summarize: "📝 Use text summarization to get quick overviews of long notes. Powered by ML!",
+      bookmark: "⭐ Bookmark useful notes for quick access. Click the star on any note!",
+      search: "🔍 Use the search bar to find notes by title, subject, or keywords instantly.",
+      upload: "📤 Share your notes! Click 'Upload Note' to add content for others.",
+      default: "🤔 I'm here to help with Peer Notes! Ask about subjects, features, or how to use the app."
+    };
+
+    // Toggle chatbox
+    chatToggle.onclick = () => chatbox.classList.toggle('active');
+
+    // Send message and get response
+    sendBtn.onclick = () => {
+      const text = chatInput.value.trim().toLowerCase();
+      if (text !== '') {
+        // Add user message
+        const userMsg = document.createElement('div');
+        userMsg.className = 'user';
+        userMsg.textContent = '👤 You: ' + chatInput.value;
+        messages.appendChild(userMsg);
+        chatInput.value = '';
+        messages.scrollTop = messages.scrollHeight;
+
+        // Generate bot response (offline logic)
+        setTimeout(() => {
+          const botMsg = document.createElement('div');
+          botMsg.className = 'bot';
+          let reply = responses.default;
+          for (const key in responses) {
+            if (text.includes(key)) {
+              reply = responses[key];
+              break;
+            }
+          }
+          botMsg.textContent = '🤖 Bot: ' + reply;
+          messages.appendChild(botMsg);
+          messages.scrollTop = messages.scrollHeight;
+        }, 500); // Simulate typing delay
+      }
+    };
+
+    // Allow Enter key to send
+    chatInput.onkeypress = (e) => {
+      if (e.key === 'Enter') sendBtn.click();
+    };
+
+    // Existing init() and other functions...
+  </script>
+</body>
+</html>
+<!-- Subjects Section -->
+<section class="subjects" id="subjects">
+  <h2>Browse by Subject</h2>
+  <div class="subject-grid">
+    <div class="subject-card">
+      <h3>🐍 Python</h3>
+      <p>Programming fundamentals & applications</p>
+      <button class="pdf-btn" onclick="filterBySubject('Python')">View Notes</button>
+      <a href="pdfs/python_notes.pdf" download class="pdfile:///C:/Users/Asus/Downloads/Python.pdf">📄 Download PDF Guide</a>
+    </div>
+    <div class="subject-card">
+      <h3>📐 Engineering Mathematics</h3>
+      <p>Calculus, algebra & more</p>
+      <button class="pdf-btn" onclick="filterBySubject('Engineering Mathematics')">View Notes</button>
+      <a href="pdfs/engineering_mathematics_notes.pdf" download class="file:///C:/Users/Asus/Downloads/Engineering%20Mathematics.pdf">📄 Download PDF Guide</a>
+    </div>
+    <div class="subject-card">
+      <h3>📊 Engineering Graphics</h3>
+      <p>Technical drawings & CAD</p>
+      <button class="pdf-btn" onclick="filterBySubject('Engineering Graphics')">View Notes</button>
+      <a href="pdfs/engineering_graphics_notes.pdf" download class="pdf-link">📄 Download PDF Guide</a>
+    </div>
+    <div class="subject-card">
+      <h3>🌐 HTML/CSS</h3>
+      <p>Web development basics</p>
+      <button class="pdf-btn" onclick="filterBySubject('HTML/CSS')">View Notes</button>
+      <a href="pdfs/html_css_notes.pdf" download class="file:///C:/Users/Asus/Downloads/HTML.pdf">📄 Download PDF Guide</a>
+    </div>
+    <div class="subject-card">
+      <h3>🤖 AI/ML</h3>
+      <p>Artificial Intelligence & Machine Learning</p>
+      <button class="pdf-btn" onclick="filterBySubject('AIML')">View Notes</button>
+      <a href="pdfs/aiml_notes.pdf" download class="file:///C:/Users/Asus/Downloads/AIML.pdf">📄 Download PDF Guide</a>
+    </div>
+    <div class="subject-card">
+      <h3>💬 Communication Skills</h3>
+      <p>Professional communication</p>
+      <button class="pdf-btn" onclick="filterBySubject('Communication Skills')">View Notes</button>
+      <a href="pdfs/communication_skills_notes.pdf" download class="file:///C:/Users/Asus/Downloads/Communication.pdf">📄 Download PDF Guide</a>
+    </div>
+  </div>
+</section>
+<!-- Login Modal -->
+<div class="modal" id="loginModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 id="modalTitle">Login</h2>
+      <button class="close-btn" onclick="closeModal('login')">&times;</button>
+    </div>
+    <div id="loginForm">
+      <form onsubmit="handleAuth(event, 'login')">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="loginEmail" required placeholder="your@email.com" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+      </form>
+      <p style="text-align: center; margin-top: 10px;">
+        <a href="#" onclick="switchToRegister()">Don't have an account? Register</a>
+      </p>
+    </div>
+    <div id="registerForm" style="display: none;">
+      <form onsubmit="handleAuth(event, 'register')">
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" id="registerName" required placeholder="Your Name" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="registerEmail" required placeholder="your@email.com" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="registerPassword" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Register</button>
+      </form>
+      <p style="text-align: center; margin-top: 10px;">
+        <a href="#" onclick="switchToLogin()">Already have an account? Login</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+
